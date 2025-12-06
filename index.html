@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FTC TRI‑TYPE — Find Your Role</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#150826; --bg2:#42145b; --accent1:#ff6ad5; --accent2:#8b5cf6; --card:rgba(255,255,255,0.04); --muted:rgba(255,255,255,0.7)
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(120deg,var(--bg1),var(--bg2));color:#fff;min-height:100vh}
+.container{max-width:1100px;margin:110px auto;padding:20px}
+/* NAV */
+.nav{position:fixed;left:0;right:0;top:0;height:64px;background:linear-gradient(180deg,rgba(0,0,0,0.18),rgba(255,255,255,0.02));backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;padding:10px 28px;border-bottom:1px solid rgba(255,255,255,0.03);z-index:40}
+.brand{font-weight:800;letter-spacing:0.6px}
+.menu{display:flex;gap:12px}
+.menu a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+.menu a.active{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#0b0224}
+/* HERO */
+.hero{display:flex;gap:28px;align-items:center}
+.hero .left{flex:1}
+.title{font-size:40px;margin:0 0 8px 0;text-shadow:0 6px 28px rgba(139,92,246,0.18)}
+.lead{margin:0 0 20px 0;color:rgba(255,255,255,0.9)}
+.start{padding:14px 26px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#0b0224;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(139,92,246,0.18)}
+.card{background:var(--card);padding:18px;border-radius:12px;width:340px}
+.small{font-size:14px;color:rgba(255,255,255,0.85)}
+.avatar{width:160px;height:160px;border-radius:18px;object-fit:cover;border:4px solid rgba(255,255,255,0.06);box-shadow:0 20px 40px rgba(0,0,0,0.4);display:block;margin:14px auto}
+/* TEST */
+.panel{background:rgba(255,255,255,0.03);padding:16px;border-radius:12px}
+.question{padding:12px;border-radius:10px;margin-bottom:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+.qtitle{font-weight:700;margin-bottom:8px}
+.likert{display:flex;gap:6px}
+.likert button{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);cursor:pointer}
+.likert button.sel{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#0b0224;border-color:transparent}
+.progress{height:10px;background:rgba(255,255,255,0.03);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent1),var(--accent2));width:0%}
+/* RESULT */
+.resultWrap{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.resultCard{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px}
+.typeName{font-weight:800;font-size:20px}
+.percentBar{height:12px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
+.percentFill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent1));width:0}
+.footerNote{color:rgba(255,255,255,0.75);font-size:13px;margin-top:12px}
+/* responsive */
+@media(max-width:880px){.hero{flex-direction:column}.resultWrap{grid-template-columns:1fr}}
+/* animations */
+@keyframes pop {0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+.fadeIn{animation:pop .6s ease both}
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="brand">FTC TRI‑TYPE</div>
+    <div class="menu">
+      <a href="#" id="navHome" class="active">Home</a>
+      <a href="#" id="navTypes">Types</a>
+      <a href="#" id="navAbout">About</a>
+      <a href="#" id="navAccount">Account</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- HOME -->
+    <section id="home">
+      <div class="hero">
+        <div class="left">
+          <h1 class="title">Find your role in an FTC team</h1>
+          <p class="lead">TRI‑TYPE — three axes tailored for robotics teams: E/I (communication), M/A (mechanics vs code), R/P (reactive vs planner). Discover where you fit best.</p>
+          <button class="start" id="startBtn">Start the test</button>
+          <div class="footerNote">Results are stored locally. Avatars are placeholders — replace in /avatars/ folder.</div>
+        </div>
+        <aside class="card fadeIn">
+          <img id="heroAvatar" class="avatar" src="avatars/sample.png" alt="avatar">
+          <div style="text-align:center">
+            <div class="small">Quick overview</div>
+            <div style="height:10px"></div>
+            <div class="small"><strong>E/I</strong> — social energy; <strong>M/A</strong> — hands vs code; <strong>R/P</strong> — act vs plan.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TEST -->
+    <section id="test" style="display:none;margin-top:18px">
+      <div class="panel">
+        <h2 style="margin-top:0">TRI‑TYPE Assessment</h2>
+        <p class="small">30 statements — 10 per axis. Use the 7‑point scale: +3 Strongly agree (aligns with left pole), 0 Neutral, -3 Strongly disagree.</p>
+        <div class="progress"><i id="progBar"></i></div>
+        <div id="questions" style="max-height:540px;overflow:auto;margin-top:12px"></div>
+        <div style="display:flex;gap:8px;margin-top:12px"><button id="backHome" class="start" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff">Back</button><button id="compute" class="start">Compute result</button></div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="result" style="display:none;margin-top:18px">
+      <div class="resultWrap">
+        <div class="resultCard">
+          <img id="resAvatar" class="avatar" src="avatars/sample.png" alt="avatar">
+          <div style="text-align:center;margin-top:8px"><div id="resCode" class="typeName">---</div><div class="small" id="resSubtitle">Detailed role</div></div>
+          <div style="height:12px"></div>
+          <div id="descArea" class="small"></div>
+          <div style="height:10px"></div>
+          <div style="display:flex;gap:8px;margin-top:12px"><button id="exportBtn" class="start" style="background:transparent;border:1px solid rgba(255,255,255,0.06)">Export JSON</button><button id="saveBtn" class="start">Save</button></div>
+        </div>
+        <div>
+          <div class="panel">
+            <h3 style="margin-top:0">Your Scores</h3>
+            <div style="margin-top:8px">
+              <div><strong>E / I</strong></div>
+              <div class="percentBar"><div id="barEI" class="percentFill"></div></div>
+              <div class="small" id="txtEI"></div>
+            </div>
+            <div style="height:8px"></div>
+            <div>
+              <div><strong>M / A</strong></div>
+              <div class="percentBar"><div id="barMA" class="percentFill"></div></div>
+              <div class="small" id="txtMA"></div>
+            </div>
+            <div style="height:8px"></div>
+            <div>
+              <div><strong>R / P</strong></div>
+              <div class="percentBar"><div id="barRP" class="percentFill"></div></div>
+              <div class="small" id="txtRP"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPES LIST -->
+    <section id="types" style="display:none;margin-top:18px">
+      <div class="panel">
+        <h2 style="margin-top:0">All TRI‑TYPE Descriptions</h2>
+        <div id="typesList"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="display:none;margin-top:18px">
+      <div class="panel">
+        <h2 style="margin-top:0">About</h2>
+        <p class="small">This assessment helps FTC teams understand member strengths. It is for guidance only.</p>
+      </div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="account" style="display:none;margin-top:18px">
+      <div class="panel">
+        <h2 style="margin-top:0">Account</h2>
+        <p class="small">Saved results (local)</p>
+        <div id="saved"></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+// Questions (same as earlier) 30 statements
+const questions = [
+  {id:'E1',axis:'EI',text:'Мне легко начинать разговор с незнакомыми людьми.',polarity:1},
+  {id:'E2',axis:'EI',text:'Я заряжаюсь энергией после общения с командой.',polarity:1},
+  {id:'E3',axis:'EI',text:'На встречах команды я часто беру слово первым.',polarity:1},
+  {id:'E4',axis:'EI',text:'Мне сложно работать в изоляции, мне нужен контакт с другими.',polarity:1},
+  {id:'E5',axis:'EI',text:'Я предпочитаю обсуждать идеи вслух, а не размышлять в голове.',polarity:1},
+  {id:'I1',axis:'EI',text:'Я чувствую себя комфортнее в маленьких группах или один на один.',polarity:-1},
+  {id:'I2',axis:'EI',text:'После долгого общения мне нужно время, чтобы восстановиться.',polarity:-1},
+  {id:'I3',axis:'EI',text:'Я предпочитаю слушать, а не говорить.',polarity:-1},
+  {id:'I4',axis:'EI',text:'Я лучше работаю, когда никто не отвлекает.',polarity:-1},
+  {id:'I5',axis:'EI',text:'Мне трудно сразу высказаться на собрании — нужно время подумать.',polarity:-1},
+  {id:'M1',axis:'MA',text:'Мне нравится физически работать руками — собирать, сверлить, тестировать.',polarity:1},
+  {id:'M2',axis:'MA',text:'Я легко представляю, как деталь будет работать в механизме.',polarity:1},
+  {id:'M3',axis:'MA',text:'Мне интересно экспериментировать с передачами и конструкциями.',polarity:1},
+  {id:'M4',axis:'MA',text:'Мне комфортно работать с инструментами.',polarity:1},
+  {id:'M5',axis:'MA',text:'Я думаю о том, как улучшить механическую надёжность робота.',polarity:1},
+  {id:'A1',axis:'MA',text:'Мне интересно писать чистый, логичный код.',polarity:-1},
+  {id:'A2',axis:'MA',text:'Я люблю решать алгоритмические задачи.',polarity:-1},
+  {id:'A3',axis:'MA',text:'Я предпочитаю исправлять баги в коде, а не трогать физические детали.',polarity:-1},
+  {id:'A4',axis:'MA',text:'Мне нравится тестировать автономные режимы и оптимизировать поведение.',polarity:-1},
+  {id:'A5',axis:'MA',text:'Программирование мне ближе, чем механика.',polarity:-1},
+  {id:'R1',axis:'RP',text:'Я принимаю решения быстро, даже под давлением.',polarity:1},
+  {id:'R2',axis:'RP',text:'Я люблю моменты, когда всё меняется и нужно реагировать.',polarity:1},
+  {id:'R3',axis:'RP',text:'На соревнованиях я чувствую себя увереннее, когда действую интуитивно.',polarity:1},
+  {id:'R4',axis:'RP',text:'Мне не нравится долго анализировать — лучше попробовать и увидеть.',polarity:1},
+  {id:'R5',axis:'RP',text:'Я могу поменять стратегию за секунду, если что-то идёт не так.',polarity:1},
+  {id:'P1',axis:'RP',text:'Мне комфортнее, когда есть чёткий план заранее.',polarity:-1},
+  {id:'P2',axis:'RP',text:'Я предпочитаю просчитывать действия наперёд.',polarity:-1},
+  {id:'P3',axis:'RP',text:'Я люблю продумывать стратегию до мелочей.',polarity:-1},
+  {id:'P4',axis:'RP',text:'Мне важно понимать риски и заранее обсуждать сценарии.',polarity:-1},
+  {id:'P5',axis:'RP',text:'На соревнованиях я увереннее, когда есть структура и план.',polarity:-1}
+];
+
+// types descriptions and avatar filenames
+const types = {
+  EMR:{name:'EMR — Драйвер-инженер',desc:` ТИП 1 — EMR (Extrovert – Mechanical – Reactive)
+«Активный Инженер-Исполнитель»
+
+Люди типа EMR — это энергичные участники, которые лучше всего проявляют себя в динамичной среде. Они любят работать руками, экспериментировать с деталями робота и быстро реагировать на любые изменения во время матча или в процессе сборки.
+Они общительны, не боятся взять ответственность и часто оказываются в центре событий.
+
+EMR — это те, кто может чинить робот на поле за 2 минуты, не теряя голову.
+Они любят соревновательный дух и проявляют себя особенно ярко под давлением.
+
+Сильные стороны:
+
+быстрое принятие решений
+
+умение работать в команде
+
+способность сохранять спокойствие при стрессе
+
+практические навыки в механике
+
+Лучшие роли в FTC:
+✔ Driver
+✔ Technician / Mechanic
+✔ On-field Troubleshooting Specialist.`},
+  EMP:{name:'EMP — Лидер-инженер',avatar:'avatars/emp.png',desc:`ТИП 2 — EMP (Extrovert – Mechanical – Planner)
+«Стратегический Инженер»
+
+EMP — это сочетание харизмы, инженерного мышления и стратегического подхода. Они умеют видеть проект целиком — от выбора материалов до оптимизации механики, но при этом легко взаимодействуют с командой и могут объяснить сложные технические вещи понятным языком.
+
+Этот тип выполняет работу аккуратно и продуманно, предпочитая предупреждать ошибки перед их появлением.
+EMP любят создавать планы сборки и придерживаться структуры, но остаются достаточно гибкими, чтобы обсуждать идеи и принимать лучшие решения от команды.
+
+Сильные стороны:
+
+лидерские навыки
+
+стратегическое мышление
+
+внимательность к деталям
+
+механическое понимание
+
+Лучшие роли в FTC:
+✔ Team Captain
+✔ Build Lead
+✔ Engineering Notebook Lead.`},
+  EAR:{name:'EAR — Автономный оператор',avatar:'avatars/ear.png',desc:`ТИП 3 — EAR (Extrovert – Autonomous – Reactive)
+«Кодер-Реагировщик»
+
+EAR — это гибкие разработчики, которые лучше всего проявляют себя в быстрых, непредсказуемых ситуациях.
+Они могут мгновенно заметить ошибку в коде, исправить её «на лету», адаптироваться к изменённым условиям, переписать часть программы прямо на соревнованиях — и всё это без паники.
+
+Они открыты, общительны, легко включаются в диалоги и часто помогают команде в разных областях.
+EAR — это редкий тип программиста, который умеет объяснять сложные алгоритмы простым языком.
+
+Сильные стороны:
+
+быстрое переключение
+
+умение искать решения нестандартным путём
+
+коммуникабельность
+
+высокий стресс-менеджмент
+
+Лучшие роли в FTC:
+✔ Autonomous Coding
+✔ On-field Programming Fixes
+✔ Assistant Strategist.`},
+  EAP:{name:'EAP — Капитан-программист',avatar:'avatars/eap.png',desc:`ТИП 4 — EAP (Extrovert – Autonomous – Planner)
+«Ведущий Программист-Стратег»
+
+EAP — это архитекторы программирования. Они создают системы, которые работают стабильно и предсказуемо, разрабатывают автономные режимы, тщательно документируют код и обеспечивают логичную структуру проекта.
+
+Их стиль — порядок, анализ и заранее продуманная логика.
+Этот тип отлично общается, может представлять проект перед жюри, аргументированно защищать технические решения и объяснять структуру кода.
+
+Сильные стороны:
+
+стратегический подход к программированию
+
+чистый структурированный код
+
+сильные презентационные навыки
+
+способность обучать других
+
+Лучшие роли в FTC:
+✔ Lead Programmer
+✔ Autonomous Lead
+✔ Control System Architect.`},
+  IMR:{name:'IMR — Тихий драйвер-техник',avatar:'avatars/imr.png',desc:`ТИП 5 — IMR (Introvert – Mechanical – Reactive)
+«Скрытый Универсальный Инженер»
+
+IMR — спокойные, надёжные участники, которые предпочитают работать тихо, но качественно.
+Они замечают мелкие проблемы, которые другие пропускают, и могут аккуратно и точно исправить детали робота.
+
+IMR не любят громкие обсуждения, но их вклад огромен: это люди, которые доводят робот до идеального состояния.
+Они особенно полезны во время стрессовых ситуаций, когда нужно срочно что-то починить.
+
+Сильные стороны:
+
+сосредоточенность
+
+аккуратность
+
+высокий технический уровень
+
+способность быстро исправлять недочёты
+
+Лучшие роли в FTC:
+✔ Mechanic
+✔ Precision Builder
+✔ Technician.`},
+  IMP:{name:'IMP — Инженер-архитектор',avatar:'avatars/imp.png',desc:`ТИП 6 — IMP (Introvert – Mechanical – Planner)
+«Аналитический Инженер»
+
+IMP — это самые внимательные и структурные участники.
+Они умеют создавать идеальные механические решения, основываясь на логике, анализе и чётких расчётах.
+
+Их рабочее пространство — схемы, чертежи, таблицы, CAD-модели.
+Обычно они не любят спешку и хаос, предпочитая спокойную среду, где можно продумать механизмы заранее.
+
+Сильные стороны:
+
+глубокий анализ
+
+аккуратность в дизайне
+
+умение работать самостоятельно
+
+способность создавать надёжные конструкции
+
+Лучшие роли в FTC:
+✔ CAD Designer
+✔ Mechanical Architect
+✔ Engineering Notebook Engineer.`},
+  IAR:{name:'IAR — Кодер-специалист',avatar:'avatars/iar.png',desc:`ТИП 7 — IAR (Introvert – Autonomous – Reactive)
+«Гибкий Программист-Аналитик»
+
+IAR — это программисты, которые работают тихо, глубоко и быстро.
+Они прекрасно справляются с задачами, которые требуют концентрации, и могут молча исправить код за 10 минут, что команда пыталась понять час.
+
+Их реактивность делает их ценными при неожиданных ошибках.
+Они не всегда любят обсуждения, но зато делают свою работу идеально.
+
+Сильные стороны:
+
+глубина технического понимания
+
+внимательность
+
+скорость изменений
+
+способность работать автономно
+
+Лучшие роли в FTC:
+✔ Programmer
+✔ Debugging Specialist
+✔ Algorithm Developer.`},
+  IAP:{name:'IAP — Главный программист',avatar:'avatars/iap.png',desc:`ТИП 8 — IAP (Introvert – Autonomous – Planner)
+«Архитектор Систем»
+
+IAP — это самые структурные, тихие и методичные программисты.
+Они создают мощные автономные режимы, пишут чистый код, продумывают архитектуру управления роботом и обладают огромной концентрацией.
+
+Это люди, которые могут написать автономку за ночь — без ошибок.
+Они не любят хаос и предпочитают работать по плану, со строгой логикой.
+
+Сильные стороны:
+
+структурное мышление
+
+чистый код
+
+долгосрочное планирование
+
+сильная концентрация
+
+Лучшие роли в FTC:
+✔ Lead Autonomous Developer
+✔ Systems Designer
+✔ Analytical Strategist.`}
+};
+
+// render UI
+const qContainer = document.getElementById('questions');
+const answers = {};
+questions.forEach((q, idx)=>{
+  const node = document.createElement('div'); node.className='question';
+  const title = document.createElement('div'); title.className='qtitle'; title.innerText = (idx+1)+'. '+q.text; node.appendChild(title);
+  const likert = document.createElement('div'); likert.className='likert';
+  for(let v=3; v>=-3; v--){
+    const b = document.createElement('button'); b.innerText = (v>0?'+':'')+v; b.dataset.val = v; b.onclick = ()=>{ answers[q.id]=v; // mark
+      likert.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); updateProgress(); };
+    likert.appendChild(b);
+  }
+  node.appendChild(likert);
+  qContainer.appendChild(node);
+});
+
+function updateProgress(){ const total=questions.length; const answered=Object.keys(answers).length; const pct=Math.round(answered/total*100); document.getElementById('progBar').style.width=pct+'%'; }
+
+// nav
+function show(id){ ['home','test','result','types','about','account'].forEach(x=>document.getElementById(x).style.display='none'); document.getElementById(id).style.display='block';
+  document.querySelectorAll('.menu a').forEach(a=>a.classList.remove('active'));
+  if(id==='home') document.getElementById('navHome').classList.add('active');
+  if(id==='types') document.getElementById('navTypes').classList.add('active');
+  if(id==='about') document.getElementById('navAbout').classList.add('active');
+  if(id==='account') document.getElementById('navAccount').classList.add('active');
+}
+
+// nav events
+document.getElementById('startBtn').onclick = ()=>{ show('test'); window.scrollTo(0,0); };
+document.getElementById('backHome').onclick = ()=> show('home');
+document.getElementById('navTypes').onclick = ()=>{ renderTypes(); show('types'); };
+document.getElementById('navAbout').onclick = ()=> show('about');
+document.getElementById('navAccount').onclick = ()=>{ loadSaved(); show('account'); };
+
+// compute
+function compute(){ if(Object.keys(answers).length < questions.length){ alert('Отвечены не все вопросы'); return; }
+  const axes = {EI:0,MA:0,RP:0};
+  questions.forEach(q=>{ const v = answers[q.id]||0; axes[q.axis]+= v * q.polarity; });
+  // normalize -30..+30 -> percent left
+  const percent = {E:Math.round((axes.EI+30)/60*100), I:0, M:Math.round((axes.MA+30)/60*100), A:0, R:Math.round((axes.RP+30)/60*100), P:0};
+  percent.I = 100-percent.E; percent.A=100-percent.M; percent.P=100-percent.R;
+  const letterEI = percent.E>=50?'E':'I'; const letterMA = percent.M>=50?'M':'A'; const letterRP = percent.R>=50?'R':'P'; const code = letterEI+letterMA+letterRP;
+  showResult({percent,code}); }
+
+function showResult(res){ show('result'); document.getElementById('resCode').innerText = res.code; const info = types[res.code]; document.getElementById('resAvatar').src = info.avatar; document.getElementById('descArea').innerText = info.desc; // bars
+  document.getElementById('barEI').style.width = res.percent.E + '%'; document.getElementById('barMA').style.width = res.percent.M + '%'; document.getElementById('barRP').style.width = res.percent.R + '%';
+  document.getElementById('txtEI').innerText = res.percent.E + '% E — ' + res.percent.I + '% I'; document.getElementById('txtMA').innerText = res.percent.M + '% M — ' + res.percent.A + '% A'; document.getElementById('txtRP').innerText = res.percent.R + '% R — ' + res.percent.P + '% P';
+  // save last result to temp
+  window._lastResult = res; }
+
+// types render
+function renderTypes(){ const el = document.getElementById('typesList'); el.innerHTML=''; Object.keys(types).forEach(k=>{ const t=types[k]; const node = document.createElement('div'); node.className='panel fadeIn'; node.style.marginBottom='12px'; node.innerHTML = `<div style="display:flex;gap:12px;align-items:center"><img src='${t.avatar}' style='width:96px;height:96px;border-radius:12px;object-fit:cover'><div><h3 style='margin:0'>${k} — ${t.name}</h3><p class='small' style='margin:6px 0 0 0'>${t.desc}</p></div></div>`; el.appendChild(node); }); }
+
+// saving
+function saveResult(){ const store = JSON.parse(localStorage.getItem('tri_store')||'[]'); const r = window._lastResult; if(!r) return alert('Нет результата'); const name = prompt('Имя для сохранения (команда или ты):','Player'); store.push({name, result:r, at:new Date().toISOString()}); localStorage.setItem('tri_store',JSON.stringify(store)); alert('Сохранено'); }
+
+function loadSaved(){ const el = document.getElementById('saved'); el.innerHTML=''; const list = JSON.parse(localStorage.getItem('tri_store')||'[]'); if(list.length===0){ el.innerHTML='<div class="small">No saved results</div>'; return; } list.slice().reverse().forEach(item=>{ const n = document.createElement('div'); n.className='panel'; n.style.marginBottom='8px'; n.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><b>${item.name}</b><div class='small'>${item.result.code} — ${new Date(item.at).toLocaleString()}</div></div><div><button class='start' onclick='loadResult(${JSON.stringify(item.result).replace(/'/g,"\\'")})'>Load</button></div></div>`; el.appendChild(n); }); }
+
+function loadResult(res){ show('result'); showResult(res); }
+
+// export
+document.getElementById('compute').onclick = compute; document.getElementById('exportBtn').onclick = ()=>{ if(!window._lastResult) return alert('no result'); const blob = new Blob([JSON.stringify(window._lastResult,null,2)],{type:'application/json'}); const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='tri_result.json'; a.click(); };
+document.getElementById('saveBtn').onclick = saveResult;
+
+// init
+show('home');
+</script>
+</body>
+</html>
